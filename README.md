@@ -32,6 +32,16 @@ Complementares: ABNT NBR 5410, NBR 13571, REN ANEEL nº 1.000/2021 e NR-10.
 
 **Limitações conhecidas:** Enel SP só na rede aérea 127/220 V estrela (as redes delta 120/240 V e subterrânea não estão cobertas); entrada subterrânea individual usa a tabela da rede aérea. Como a ET 0017/0018 deixa o método de demanda ao responsável técnico, o app usa o método publicado da CPFL também para a Enel.
 
+## Instalar como app
+
+O site pode ser instalado como aplicativo (PWA) e funciona **sem internet** depois da primeira visita:
+
+- **Computador (Chrome ou Edge):** abra o site e clique em **Instalar app** no topo da página, ou no ícone de instalar da barra de endereço.
+- **Android (Chrome):** menu ⋮ → **Instalar app**.
+- **iPhone/iPad (Safari):** botão compartilhar → **Adicionar à Tela de Início**.
+
+Quando houver internet, o app instalado busca a versão mais nova sozinho. Os projetos ficam guardados no aparelho: use **Exportar backup** para não perder.
+
 ## Como usar
 
 É um site estático, sem build e sem dependências.
@@ -55,7 +65,10 @@ Fora do claude.ai, os projetos ficam no `localStorage` do navegador (chave `entr
 
 ```
 ├── entrada-bt.html     # FONTE do app em arquivo único (é o que se edita e o que vai para o claude.ai)
-├── tools/build.py      # gera index.html e assets/ a partir de entrada-bt.html
+├── tools/build.py      # gera index.html, assets/, manifest.webmanifest e sw.js a partir de entrada-bt.html
+├── tools/icons.py      # gera os ícones do app em assets/icons/
+├── manifest.webmanifest  # nome, ícones e cores do app instalável (gerado)
+├── sw.js               # service worker: guarda os arquivos para uso offline (gerado)
 ├── index.html          # estrutura da página (gerado)
 ├── assets/
 │   ├── style.css       # tema claro/escuro e layout

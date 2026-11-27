@@ -766,6 +766,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,[da
  if(a==="btnNovo"||a==="novo"){const n=novoProjeto({novo:true});S.projects.push(n);S.cur=n.id;S.tab="dados";S.delAsk=null;render();setTimeout(()=>{const el=$("#f_nome");el&&el.select()},0)}
  else if(b.dataset.ex){abrirExemplo(b.dataset.ex)}
  else if(a==="tabs-tabelas"){S.tab="tabelas";renderMain()}
+ else if(a==="btnInstalar"){if(!promptInstalar)return;promptInstalar.prompt();try{await promptInstalar.userChoice}catch(err){}promptInstalar=null;$("#btnInstalar").hidden=true}
  else if(a==="addcarga"){p.cargas.push({d:"",t:"outros",q:1,p:0,fp:1});touch(p);renderMain()}
  else if(a==="duplicar"){const n=JSON.parse(JSON.stringify(p));n.id=uid();n.nome=p.nome+" (cópia)";n.status="rascunho";n.protocolo="";n.dataProtocolo="";n.criadoEm=n.atualizadoEm=new Date().toISOString();S.projects.push(n);S.cur=n.id;persist(n);render();toast("Projeto duplicado")}
  else if(a==="del"){S.confirmDel=true;renderMain()}
@@ -795,4 +796,8 @@ async function baixar(nome,data){nome=nome.replace(/[\\/:*?"<>|]/g,"-");
  try{await dl.save({filename:nome,data});toast("Arquivo salvo")}catch(e){if(e&&e.code!=="declined")toast("Não foi possível baixar o arquivo.")}}
 
 $("#filtroStatus").innerHTML+=STATUS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("");
+// Instalação como app (site do GitHub Pages): o navegador avisa quando o app pode ser instalado
+let promptInstalar=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptInstalar=e;$("#btnInstalar").hidden=false});
+window.addEventListener("appinstalled",()=>{promptInstalar=null;$("#btnInstalar").hidden=true;toast("App instalado")});
 render();initStore();

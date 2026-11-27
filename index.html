@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Projetista Entrada BT</title>
 <meta name="description" content="Dimensionamento de padrão de entrada de energia em baixa tensão – Enel SP (ET 0017/0018) e CPFL (GED 13/119).">
+<meta name="theme-color" content="#13233B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Entrada BT">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/style.css">
@@ -16,7 +23,7 @@
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="6" fill="var(--ink)"/><path d="M19 5 10 19h6l-2 10 9-14h-6z" fill="var(--bg)"/></svg>
       <div><h1>Projetista Entrada BT</h1><p>Padrão de entrada em baixa tensão · casas e edifícios · Enel SP (ET 0017/0018) e CPFL (GED 13/119)</p></div>
     </div>
-    <div class="store-note" id="storeNote">conectando…</div>
+    <div class="row"><button class="btn sm" id="btnInstalar" hidden>Instalar app</button><div class="store-note" id="storeNote">conectando…</div></div>
   </header>
 
   <div class="layout">
@@ -38,5 +45,6 @@
 </div>
 <div class="toast" id="toast" hidden></div>
 <script src="assets/app.js"></script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
